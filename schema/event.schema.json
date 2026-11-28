@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Understanding Lab learner event",
+  "type":"object",
+  "required":["schema_version","event_id","object_id","source_version","at","kind","policy"],
+  "properties":{
+    "schema_version":{"const":"0.2.0"},
+    "event_id":{"type":"string","minLength":1,"maxLength":90},
+    "object_id":{"type":"string","pattern":"^demo/[a-z][a-z0-9-]+$"},
+    "source_version":{"type":"string"},
+    "revision":{"type":["string","null"]},
+    "at":{"type":"string","format":"date-time"},
+    "kind":{"enum":["prediction","retell","followup","transfer","counterfactual"]},
+    "policy":{"type":"string"},
+    "origin":{"enum":["imported_unverified"]},
+    "assessment":{"type":"string"},
+    "raw_answer":{"type":"string","maxLength":2000},
+    "text":{"type":"string","maxLength":800},
+    "anchor_id":{"type":"string"},
+    "parent_id":{"type":["string","null"]}
+  }
+}

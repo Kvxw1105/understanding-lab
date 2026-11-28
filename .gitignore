@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+*-events.json
+*.jsonl
+private/
+local/
+.DS_Store
+*-records.json
+*-draft.json
+captures/
+playwright-report/
+test-results/

@@ -1,0 +1,445 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive understanding lab, local-first educational models."><title>Understanding Lab</title><style>:root{--paper:#f4f1e8;--sheet:#fffdf8;--ink:#213735;--muted:#65746e;--line:#dbd8cb;--green:#32665b;--gold:#b48746;--soft:#e7ede5;--red:#9d4f3b;font-family:Geist,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--sheet);border-radius:8px;color:var(--ink);padding:8px 12px}button:hover{background:#edf0e7}button:active{transform:translateY(1px)}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b48746;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green);font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}button[aria-pressed=true]{border-color:var(--green);background:var(--soft);font-weight:600}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:24px}.brand{font-size:20px;font-weight:700;letter-spacing:.01em}.eyebrow{font-size:14px;color:var(--muted)}.mast{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:24px 0}.mast h1{font-size:36px;line-height:40px;margin:8px 0;text-wrap:balance}.mast p{max-width:680px;margin:12px 0}.workspace{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px;align-items:start}.panel{min-width:0;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:24px}.diagram{padding:16px;background:#f8f5ec;border-radius:12px;overflow:hidden}.diagram svg{display:block;width:100%;height:auto;font-family:inherit}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.toolbar button{flex:1}.line{height:1px;background:var(--line);margin:16px 0}.group{margin:16px 0}.group label{font-size:14px;color:var(--muted);display:block;margin-bottom:8px}.controls{display:flex;gap:8px;flex-wrap:wrap}.controls button{flex:1}.title{font-size:24px;line-height:32px;font-weight:700;margin:8px 0;text-wrap:balance}.lead{font-size:18px;line-height:28px;margin:12px 0;text-wrap:pretty}.formal{border:1px solid var(--line);padding:12px;border-radius:8px;margin:16px 0;background:#f6f5ed}.formal p{margin:4px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.actions button.primary{flex:1}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;padding:12px 0 0}.termrow{display:flex;gap:8px;flex-wrap:wrap}.termrow button{font-size:14px;min-height:44px}.termnote{padding:12px;background:var(--soft);border-radius:8px;margin:12px 0}.termnote p{margin:4px 0 12px}.termnote small{display:block;color:var(--muted)}details{margin-top:16px}summary{cursor:pointer;font-weight:600;color:var(--green);min-height:44px;display:flex;align-items:center}details p{font-size:14px;line-height:24px;margin:4px 0}textarea{width:100%;min-height:144px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:12px;line-height:24px}.choice{display:block;text-align:left;width:100%;margin:8px 0}.feedback{font-size:16px;font-weight:600;margin:16px 0}.good{color:var(--green)}.bad{color:var(--red)}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.comparison>div{border:1px solid var(--line);padding:8px;border-radius:8px}.comparison svg{width:100%;height:auto;display:block}.status{color:var(--muted);font-size:14px;line-height:20px;margin-top:16px}.bottom{margin-top:24px;font-size:14px;color:var(--muted)}.hidden{display:none!important}svg .wire{stroke:var(--green);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}svg .ghost{stroke:#a9aaa0;stroke-dasharray:5 6;fill:none;stroke-width:2.5;stroke-linecap:round}svg text{fill:var(--ink);font-size:15px}svg .minor{font-size:12px;fill:var(--muted)}svg .label{font-weight:700;font-size:15px}svg .focus{fill:#f3dca1;fill-opacity:.5}svg .area{fill:#e8e7dd;stroke:#d0cfc1}svg .paper{fill:#fffdf8;stroke:#738882}svg .house{fill:#d7bd93;stroke:#987c58}svg .accent{fill:var(--green)}svg .warn{stroke:var(--red);fill:none;stroke-width:3}svg .new{animation:appear 350ms cubic-bezier(.22,1,.36,1) both}@keyframes appear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:780px){.wrap{padding:16px}.mast{display:block;margin:16px 0}.mast h1{font-size:30px;line-height:36px}.mast select{max-width:100%;width:100%;margin-top:8px}.workspace{display:flex;flex-direction:column;gap:16px}.workspace>*{width:100%}.panel{padding:16px}.diagram{padding:8px}.top{align-items:start;padding-bottom:16px}.top button{max-width:120px;font-size:14px}.title{font-size:24px}.lead{font-size:18px}.toolbar button{font-size:14px}.comparison{grid-template-columns:1fr}.eyebrow{font-size:14px}}
+
+:root{--paper:#101c22;--sheet:#f8f6ec;--ink:#182b31;--muted:#43595a;--line:#c8d1c9;--green:#075b57;--gold:#a36522;--soft:#e1ece4;--red:#8d382b}
+body{background:radial-gradient(ellipse at 20% 2%,#23424a 0,transparent 45rem),#101c22}
+.wrap{max-width:1200px;padding:24px}.top{color:#f3f4eb;border-bottom:1px solid #4a6567;padding-bottom:16px}.top .eyebrow,.mast .eyebrow{color:#b8d0c7}.top .brand{letter-spacing:.035em}.mast{color:#faf7ec;align-items:end}.mast p{color:#d1dfd7}.mast select{max-width:100%;background:#20363c;color:#fff9eb;border-color:#5e7a78}.toolbar button{background:#20363c;color:#e9f3e8;border-color:#5a7274}.toolbar button:hover{background:#314f56}.toolbar button[aria-pressed=true]{background:#e2efe6;color:#163638;border-color:#e2efe6}
+.panel{box-shadow:0 12px 34px #070d1130}.panel h2{line-height:1.35}.bottom{color:#c3d4cc;display:grid;gap:8px}.bottom summary{color:#e2f2e9}.diagram{background-color:#e9eee3;background-image:linear-gradient(90deg,#597d6b0d 1px,transparent 1px),linear-gradient(#597d6b0d 1px,transparent 1px);background-size:24px 24px;overflow:hidden;position:relative}
+.scene-toolbar,.route-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.scene-toolbar .eyebrow,.route-row .eyebrow{margin-right:auto}.scene-toolbar .token{border-radius:12px;min-height:32px;padding:4px 10px;background:#dce9df;color:#245354;font-size:12px;letter-spacing:.07em}
+.rail,.labbox{padding:12px;border:1px solid var(--line);border-radius:12px;background:#eeefe7;margin-top:16px;min-width:0}.rail p,.labbox p{margin:6px 0 12px}.micro{font-size:14px;line-height:1.55;color:var(--muted)}.labbox .title{font-size:18px}.labbox ol{padding-left:20px}.labbox li{margin:8px 0;overflow-wrap:anywhere}.labbox label{display:block;margin-bottom:8px}.labbox textarea{min-height:76px}.labbox input:not([type=range]){width:100%;font:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sheet);color:var(--ink)}
+.labbox input[type=range]{width:100%;height:44px;accent-color:var(--green)}.comparehead{display:grid;grid-template-columns:1fr 1fr;gap:8px}.comparehead>div{background:var(--sheet);border-radius:8px;padding:8px;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:8px;background:#daebe0;color:#194942;padding:2px 7px;font-size:14px;font-weight:600}.pill.conflict{background:#f5dfd4;color:#812e20}.pill.unobserved,.pill.unclear,.pill.unqualified{background:#eee3ce;color:#604419}
+.retell{grid-column:1/-1;max-width:880px;width:100%;margin:auto}.perspective{display:grid;grid-template-columns:1fr 1fr;gap:12px}.perspective>section{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.note-item{border-left:2px solid #91a9a0;margin:10px 0;padding-left:12px}.note-item p{white-space:pre-wrap;overflow-wrap:anywhere}.related{width:100%;text-align:left}.controls.locked>button{opacity:.66}.sys{padding:10px;border-left:3px solid var(--gold);background:#f5ead2;color:#493315}.top button{white-space:normal}.addon{margin-top:16px}.axis{stroke:#75938c;stroke-width:1.5;fill:none}.water{fill:#61baba;fill-opacity:.80;transition:y .30s,height .30s}.waterpath{stroke:#176e79;fill:none;stroke-width:4;stroke-linecap:round}.waterpath.idle{opacity:.42}.diagram svg [data-anchor]{cursor:pointer}.diagram svg [data-anchor]:hover{filter:brightness(.93)}.focuslabel{font-weight:600}
+@media(max-width:780px){.wrap{padding:16px}.mast h1{font-size:28px;line-height:36px}.mast p{margin-top:8px}.mast select{margin-top:4px}.top button{max-width:130px}.perspective{grid-template-columns:1fr}.comparison{grid-template-columns:1fr 1fr}.comparison svg text{font-size:17px}.comparison svg .minor{font-size:14px}}
+@media(max-width:360px){.toolbar button{flex-basis:40%}.comparison{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.water{transition:none}}
+.studio-entry{display:flex;justify-content:flex-end;margin:0 0 12px}.studio-entry button{background:#20363c;border-color:#5a7274;color:#e9f3e8}.studio-entry button:hover{background:#314f56}dialog:not([open]){display:none}dialog{color:var(--ink);background:var(--sheet);width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:20px;border:1px solid var(--line);border-radius:16px;overscroll-behavior:contain}dialog::backdrop{background:#061416cf}dialog label{display:block;margin:8px 0}dialog .actions{margin:12px 0}dialog .sys{margin-top:10px}
+.mobile-step{display:none}.mobile-step button{width:100%;margin:12px 0 0}
+@media(max-width:780px){.mobile-step{display:block}}
+</style></head><body><div class="wrap"><header class="top"><div><div id="brand" class="brand"></div><div id="tag" class="eyebrow"></div></div><button id="export" type="button" data-action="export"></button></header><main><div class="mast"><div><div id="topicTag" class="eyebrow"></div><h1 id="heading"></h1><p id="intro"></p></div><select id="topics" aria-label="选择课程"></select></div><div class="studio-entry"><button id="open-studio" type="button">从资料生成关系图</button></div><nav id="toolbar" class="toolbar" aria-label="学习阶段"></nav><div class="workspace"><section id="scene" class="panel" aria-label="视觉模型"></section><article id="lesson" class="panel"></article></div></main><footer class="bottom"><div id="local"></div><div id="foot"></div></footer></div><dialog id="draft-studio" aria-labelledby="draft-title"><div class="scene-toolbar"><span class="eyebrow">DRAFT STUDIO</span><button id="draft-close" type="button">关闭</button></div><h2 id="draft-title" class="title">从一段资料生成关系图</h2><p class="micro">这里生成的是草稿，课程原句与模型解释分开呈现。没有资料时先用公开样例。请勿粘贴不适合发送给所配模型的资料。</p><label for="draft-source">资料原文</label><textarea id="draft-source" maxlength="6500" placeholder="粘贴经过你核对、有权发送给模型的原文"></textarea><div class="actions"><button id="draft-example" type="button">载入离线样例</button><button id="draft-send" class="primary" type="button">生成关系图草稿</button><button id="draft-cancel" type="button" hidden>取消请求</button></div><div id="draft-confirm" class="sys" hidden><p>会将这段原文发送给本机配置的模型端点，仅本次。不会附带你的学习历史。</p><button id="draft-yes" type="button">确认发送</button> <button id="draft-no" type="button">不发送</button></div><p id="draft-status" role="status"></p><div id="draft-result"></div></dialog><script id="content" type="application/json">{"ui":{"brand":"Understanding Lab","tag":"知构 · 理解实验室","local":"离线可用 · 记录保留在本浏览器","topic":"选择知识模型","learn":"逐步理解","experiment":"变量实验","predict":"先预测","rebuild":"重建理解","export":"导出学习记录","prev":"上一步","next":"继续展开","try":"进入因果实验","changed":"变化的结果","constant":"保持不变","formal":"专业表达","source":"依据与边界","placeholder":"我观察到……因为……所以……","submit":"保存本次复述","saved":"已记录这次复述","show":"提交预测并揭晓","again":"重新预测","correct":"预测与当前规则一致","wrong":"预测与当前规则不一致","hint":"可先自由实验，再尝试预测。复述阶段隐藏图和答案。","noAI":"默认不调用模型。","help":"术语放大镜","privacy":"只有主动发送给已配置的模型时，所显示的内容才会离开本页面。导出包可能含原始学习记录。","ask":"复制追问","copied":"已复制追问","copyFail":"复制失败，可选中文本复制","recall":"回到模型","notSaved":"本地保存失败，请导出本轮记录。","scope":"本例仅在下列前提下成立","your":"你的预测","expected":"规则结果","closed":"图像和解释已收起","count":"条记录"},"topics":[{"id":"mortgage","title":"房屋抵押：合同与抵押权","tag":"民法 · 双层法律关系","intro":"甲向乙借钱，双方约定用甲的房屋担保。签完合同之后，是否已经取得抵押权？","source":"《中华人民共和国民法典》第215条、第402条。","scope":"假定抵押合同有效，甲有处分权，且其他抵押权设立条件满足。本模型不涵盖担保责任、第三人或优先顺位。","terms":[{"name":"抵押合同","plain":"双方约定用房屋担保债务的合同。","question":"为什么抵押合同有效，却可能没有抵押权？"},{"name":"抵押登记","plain":"以法定登记方式公开不动产抵押权。","question":"为什么房屋抵押需要登记？"},{"name":"抵押权","plain":"在符合法定条件时，就抵押财产变价所得优先受偿的权利。","question":"抵押权与普通债权的差别是什么？"},{"name":"区分原则","plain":"合同的效力与物权变动分别判断，未登记不当然导致合同无效。","question":"如何在主观题中准确表述区分原则？"}],"steps":[{"title":"先看一份约定","plain":"甲和乙签订抵押合同。两人之间已经存在一个有效的约定。","formal":"抵押合同为设立抵押权的原因行为。","focus":"contract"},{"title":"再看房屋上的权利","plain":"乙希望依法获得房屋上的担保权利。但仅有约定还不够。","formal":"不动产抵押权的设立与抵押合同效力应分别判断。","focus":"property"},{"title":"登记是改变物权状态的关口","plain":"在其他条件满足时，办理登记，抵押权才设立。合同原本有效，不会因为这个开关改变。","formal":"不动产抵押权自登记时设立。","focus":"gate"}],"vars":[{"id":"registered","label":"抵押登记","options":[{"value":"no","label":"未办理"},{"value":"yes","label":"已办理"}],"default":"no"}],"question":"在合同有效的前提下，这个登记状态意味着什么？","choices":[{"id":"notYet","label":"合同有效，抵押权尚未设立"},{"id":"established","label":"合同有效，抵押权已经设立"},{"id":"invalid","label":"抵押合同当然无效"}],"rules":[{"when":{"registered":"no"},"answer":"notYet","title":"抵押权尚未设立","plain":"没有登记，乙还没有取得房屋上的抵押权，但有效的抵押合同仍然约束双方。","formal":"未办理不动产抵押登记，不影响抵押合同效力；抵押权尚未设立。","constant":"抵押合同有效"},{"when":{"registered":"yes"},"answer":"established","title":"抵押权已经设立","plain":"登记完成后，乙获得房屋上的抵押权。合同效力并没有因此发生变化。","formal":"抵押权自登记时设立，合同效力与物权变动分别判断。","constant":"抵押合同有效"}],"recall":"甲和乙签了一份用房屋作担保的合同。只知道已经签约，你能对两人之间和房屋上的法律关系分别作出什么判断？说明前提。","legend":["实线：已成立关系","虚线：尚未设立关系"],"revision":"mortgage@2026-11-28.1","related":["circuit"],"anchorNotes":{"contract":"先问合同有没有生效，再单独问抵押权有没有设立。后一个问题没达到条件，不会把前一个结论倒推为无效。","property":"图里的两层分别是两人间的合同关系、房屋上的担保物权；一个成立不代表另一个已经成立。","gate":"把登记开关当作抵押权的设立条件，不要把它当成合同效力开关。模型假定其他设立条件满足。"},"relations":[{"id":"separate","from":"抵押合同","to":"抵押权","label":"分别判断","rule":"合同有效与抵押权设立是两个问题；在本例中，未登记不当然影响有效合同。","yes":["分别判断","区分","不当然","仍然有效","仍有效","合同有效但抵押权"],"no":["没登记合同就无效","没登记合同就没效","未登记导致合同无效","合同自然无效","一签就有抵押权"]},{"id":"register","from":"抵押登记","to":"抵押权","label":"设立条件","rule":"假定其他条件满足，不动产抵押权自登记时设立。","yes":["登记后设立","登记才设立","登记后才能设立","登记时设立","登记后才有抵押权","登记才有抵押权","未登记不设立","没登记没有抵押权"],"no":["不登记也有抵押权","没登记也有抵押权","没登记抵押权也设立","签合同就有抵押权"]}]},{"id":"circuit","title":"电路：电压与电阻如何影响电流","tag":"物理 · 控制变量","intro":"一节理想电源接上一个电阻。改变电压或电阻，电流会怎样变化？","source":"欧姆定律 I = U/R（理想欧姆电阻的稳态电路）。","scope":"假定电阻为欧姆元件，温度和其他条件不变，忽略电源内阻。","terms":[{"name":"电压","plain":"驱动电荷定向移动的电势差。","question":"电压和电流有何不同？"},{"name":"电阻","plain":"导体对电流的阻碍作用。","question":"为什么电阻增大时电流会减小？"},{"name":"电流","plain":"单位时间通过导体截面的电荷量。","question":"如何理解电流的单位安培？"}],"steps":[{"title":"电源提供电压","plain":"电源两端存在电势差，它提供推动电荷移动的条件。","formal":"电压 U，单位伏特（V）。","focus":"voltage"},{"title":"电阻限制电流","plain":"同样的电压下，电阻越大，电流越小。","formal":"电阻 R，单位欧姆（Ω）。","focus":"resistance"},{"title":"把两者联系起来","plain":"固定电阻提高电压，电流增大；固定电压提高电阻，电流减小。","formal":"I = U/R，电流单位安培（A）。","focus":"current"}],"vars":[{"id":"voltage","label":"电压 U","options":[{"value":"6","label":"6 V"},{"value":"12","label":"12 V"}],"default":"6"},{"id":"resistance","label":"电阻 R","options":[{"value":"3","label":"3 Ω"},{"value":"6","label":"6 Ω"}],"default":"3"}],"question":"当前电压和电阻下，电流是多少？","choices":[{"id":"1","label":"1 A"},{"id":"2","label":"2 A"},{"id":"4","label":"4 A"}],"rules":[{"when":{"voltage":"6","resistance":"3"},"answer":"2","title":"电流 2 A","plain":"6 伏电压除以 3 欧姆电阻，得到 2 安培。","formal":"I = 6 V / 3 Ω = 2 A","constant":"欧姆定律"},{"when":{"voltage":"6","resistance":"6"},"answer":"1","title":"电流 1 A","plain":"相比电压 6 V、电阻 3 Ω 的基准，电阻增加一倍，电流减半。","formal":"I = 6 V / 6 Ω = 1 A","constant":"欧姆定律"},{"when":{"voltage":"12","resistance":"3"},"answer":"4","title":"电流 4 A","plain":"相比基准，电阻不变，电压增加一倍，电流也增加一倍。","formal":"I = 12 V / 3 Ω = 4 A","constant":"欧姆定律"},{"when":{"voltage":"12","resistance":"6"},"answer":"2","title":"电流 2 A","plain":"电压和电阻都比基准增加一倍，电流仍为 2 安培。","formal":"I = 12 V / 6 Ω = 2 A","constant":"欧姆定律"}],"recall":"用自己的话说出这个简单电路里哪些量彼此有关。怎样让一次比较只说明一个条件的影响？","legend":["箭头：约定电流方向","线条粗细：电流大小"],"revision":"circuit@2026-11-28.1","related":["water"],"anchorNotes":{"voltage":"这一步只看推动条件。进实验先锁定电阻，再只提高电压，观察两组电流的数值差。","resistance":"只比较材料呈现的阻碍，不把电阻和电压同时改掉。电压相同，电阻越大，结果电流越小。","current":"电流是这个模型的输出，不是被消耗的存量。下一课的水箱可以复用变量法，但公式和物理含义不同。"},"relations":[{"id":"volts","from":"电压","to":"电流","label":"定阻时同向","rule":"电阻固定且为正，电流随电压增加而增加。","yes":["电压越大电流越大","电压越高电流越大","提高电压电流变大","电压升高电流增大","电压增大电流也增大","电压升高电流增加"],"no":["电压越高电流越小","电压越大电流越小","电压升高电流减小"]},{"id":"ohms","from":"电阻","to":"电流","label":"定压时反向","rule":"电压固定且为正，电流随电阻增加而减小。","yes":["电阻越大电流越小","电阻越大电流就越小","电阻增大电流减小","增加电阻电流变小","电阻翻倍电流减半"],"no":["电阻越大电流越大","电阻增大电流更大","电阻增大电流变大","电阻增加电流也增加"]}]},{"id":"water","title":"水箱：流量怎样改变存量","tag":"系统思维 · 水量守恒","intro":"同一个水箱，换一根进水管或调一次出水量。你能在动画开始前预见水位方向吗？","source":"公开合成教学模型：离散时间、固定流量与容量边界。","revision":"water@2026-11-28.1","scope":"演示从 4 L 起步、每次 1 秒、容积 10 L 的理想容器；流量由外部定值设定，不模拟液压、惯性或真实溢流速度。","related":["circuit"],"recall":"一座水箱同时进水和出水。怎样预测下一秒的水量，什么情况要另外处理？","question":"只看当前进、出水设定，第一秒后的水位向哪个方向变？","legend":["蓝色区域：当前水量","线条方向：输入与输出","满或空时受容量约束"],"terms":[{"name":"进水量","plain":"这里是每秒进入容器的水量。","question":"进水快为什么不等于水位必然上升？"},{"name":"出水量","plain":"这里是出水口每秒最多排出的水量，但不能排走不存在的水。","question":"水箱空了还能继续排水吗？"},{"name":"净流量","plain":"流进去减去流出来的差。","question":"为什么净流量和存量不是一回事？"}],"steps":[{"title":"先看输入","plain":"左边蓝管把水送进同一个水箱；当前水量是存量，不是进水速度。","formal":"进水流量 qᵢₙ，单位 L/s。初始存量 V₀ = 4 L。","focus":"inflow"},{"title":"把输出放到同一图上","plain":"右边同时排水。光看进水有多快，仍然不知道水位升不升。","formal":"给定排水能力 qₒᵤₜ，比较 qᵢₙ 与 qₒᵤₜ。","focus":"outflow"},{"title":"存量累积的是差额","plain":"进得多就涨，排得多就降；两个口都在工作，也可以一升不变。","formal":"在未达边界时 ΔV = (qᵢₙ − qₒᵤₜ) × Δt。","focus":"stock"}],"anchorNotes":{"inflow":"先沿左侧箭头看水从哪里进入；固定出水量后再改变这一侧。","outflow":"出水不是存量，也不是水位方向。按同一秒的尺度与进水量比较。","stock":"同一水位可以来自不同历史。净流量决定下一秒的变化方向，不直接给出当前存量。"},"vars":[{"id":"inflow","label":"进水流量","options":[{"value":"1","label":"1 L/s"},{"value":"3","label":"3 L/s"}],"default":"3"},{"id":"outflow","label":"出水能力","options":[{"value":"1","label":"1 L/s"},{"value":"3","label":"3 L/s"}],"default":"1"}],"choices":[{"id":"rise","label":"上升"},{"id":"flat","label":"不变"},{"id":"fall","label":"下降"}],"rules":[{"when":{"inflow":"1","outflow":"1"},"answer":"flat","title":"水量不变","plain":"这秒进水 1 L、出水 1 L，净变化 0 L。第一秒后的水量是 4 L。","formal":"V(1) = clamp(4 + 1 − 1, 0, 10) = 4 L","constant":"起点 4 L，容积 10 L；固定另一根管和时间尺度。"},{"when":{"inflow":"1","outflow":"3"},"answer":"fall","title":"水量下降","plain":"这秒进水 1 L、出水 3 L，净变化 -2 L。第一秒后的水量是 2 L。","formal":"V(1) = clamp(4 + 1 − 3, 0, 10) = 2 L","constant":"起点 4 L，容积 10 L；固定另一根管和时间尺度。"},{"when":{"inflow":"3","outflow":"1"},"answer":"rise","title":"水量上升","plain":"这秒进水 3 L、出水 1 L，净变化 2 L。第一秒后的水量是 6 L。","formal":"V(1) = clamp(4 + 3 − 1, 0, 10) = 6 L","constant":"起点 4 L，容积 10 L；固定另一根管和时间尺度。"},{"when":{"inflow":"3","outflow":"3"},"answer":"flat","title":"水量不变","plain":"这秒进水 3 L、出水 3 L，净变化 0 L。第一秒后的水量是 4 L。","formal":"V(1) = clamp(4 + 3 − 3, 0, 10) = 4 L","constant":"起点 4 L，容积 10 L；固定另一根管和时间尺度。"}],"relations":[{"id":"net","from":"净流量","to":"水量","label":"决定变化方向","rule":"未达到容量边界时，进水减出水的正负决定水量的变化方向。","yes":["进水比出水多水位上升","进水大于出水水位上升","进水大于出水水位会上升","进水比出水多水位就上升","进水减去出水","进水减出水","净流量决定水位变化"],"no":["只要进水水位就上升","进水越快水位一定会上升","出水大于进水水位上升"]},{"id":"cap","from":"容量","to":"水量","label":"上限约束","rule":"容积为 10 L；到达上限后本模型水量不再累积。","yes":["水满了不会再涨","满了不再上升","水满了水位不再升高","水满就不能再涨","有容量上限","最大10升","最多10升","满了会溢出"],"no":["水满了还会继续涨","无限上升","永远上升"]}]}]}</script><script>/* Declarative, source-locked rule engine. No eval, remote code, or model-generated HTML. */
+(function(root){
+  'use strict';
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  function defaults(topic){return Object.fromEntries(topic.vars.map(v=>[v.id,v.default]));}
+  function outcome(topic,state){
+    if(Object.keys(state).length!==topic.vars.length)throw Error('Unknown/missing variable');
+    for(const v of topic.vars)if(!own(state,v.id)||!v.options.some(o=>o.value===state[v.id]))throw Error('Invalid variable: '+v.id);
+    const matches=topic.rules.filter(r=>Object.keys(r.when).length===topic.vars.length&&Object.entries(r.when).every(([k,v])=>own(state,k)&&state[k]===v));
+    if(matches.length!==1)throw Error('Expected one rule, got '+matches.length);
+    return matches[0];
+  }
+  function predict(topic,state,answer){if(!topic.choices.some(x=>x.id===answer))throw Error('Invalid prediction');return {answer,correct:answer===outcome(topic,state).answer,expected:outcome(topic,state).answer};}
+  function visible(range,step){if(!range)return true;const m=/^(\d+)(?:-(\d+))?$/.exec(range);if(!m)return false;return step>=Number(m[1])&&(!m[2]||step<=Number(m[2]));}
+  function validate(topic){
+    if(!topic.id||!topic.source||!topic.scope||!topic.recall||!topic.steps.length)throw Error('Incomplete lesson');
+    if(new Set(topic.vars.map(x=>x.id)).size!==topic.vars.length)throw Error('Duplicate variable');
+    if(new Set(topic.choices.map(x=>x.id)).size!==topic.choices.length)throw Error('Duplicate choice');
+    for(const v of topic.vars){if(new Set(v.options.map(x=>x.value)).size!==v.options.length)throw Error('Duplicate option');if(!v.options.some(x=>x.value===v.default))throw Error('Bad default');}
+    let states=[{}];for(const v of topic.vars)states=states.flatMap(s=>v.options.map(x=>({...s,[v.id]:x.value})));
+    for(const s of states){const r=outcome(topic,s);if(!topic.choices.some(c=>c.id===r.answer)||!r.plain||!r.formal||!r.constant)throw Error('Incomplete rule');}
+    if(states.length!==topic.rules.length)throw Error('Unreachable or duplicate rule');return states.length;
+  }
+  function event(topic,kind,payload){return {schema_version:'0.1.0',event_id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),object_id:'demo/'+topic.id,source_version:topic.source,at:new Date().toISOString(),kind,policy:'understanding-lab/demo-0.1',...payload};}
+  const api={defaults,outcome,predict,visible,validate,event};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.UnderstandingModel=api;
+})(globalThis);
+</script><script>(function (root) {
+'use strict';
+const VERSION='0.2.0', id=/^[a-z0-9][a-z0-9_-]{0,39}$/;
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function tank(state, seconds) {
+  const i=Number(state.inflow),o=Number(state.outflow);
+  if (![1,3].includes(i)||![1,3].includes(o)||!Number.isInteger(seconds)||seconds<0||seconds>6) throw Error('Unsupported tank state');
+  return Array.from({length:seconds+1},(_,t)=>clamp(4+(i-o)*t,0,10));
+}
+const WATER_SCENE=Object.freeze({
+  nodes:[{id:'inflow',x:51,y:60,step:1},{id:'stock',x:180,y:153,step:1},{id:'outflow',x:307,y:113,step:2},{id:'boundary',x:180,y:216,step:3}],
+  edges:[{id:'fill',from:'inflow',to:'stock',step:1},{id:'drain',from:'stock',to:'outflow',step:2}]
+});
+function assertGraph(graph) {
+  const nodes=new Set(), edges=new Set();
+  if (!graph||!Array.isArray(graph.nodes)||!Array.isArray(graph.edges)||!graph.nodes.length||graph.nodes.length>16||graph.edges.length>24) throw Error('Invalid scene graph');
+  for(const {id:k,x,y,step} of graph.nodes){
+    if(typeof k!=='string'||!id.test(k)||nodes.has(k)||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>360||y<0||y>300||![1,2,3].includes(step))throw Error('Invalid scene node');
+    nodes.add(k);
+  }
+  for(const {id:k,from,to,step} of graph.edges){
+    if(typeof k!=='string'||!id.test(k)||edges.has(k)||!nodes.has(from)||!nodes.has(to)||from===to||![1,2,3].includes(step))throw Error('Invalid scene edge');
+    edges.add(k);
+  }
+  return graph;
+}
+assertGraph(WATER_SCENE);
+function counterfactual(topic,state,key,value,model) {
+  const control=topic.vars.find(v=>v.id===key);
+  if(!control||!control.options.some(o=>o.value===value)||state[key]===value)throw Error('Change exactly one variable');
+  const before={...state},after={...state,[key]:value};
+  return {key,before,after,held:topic.vars.filter(v=>v.id!==key).map(v=>({id:v.id,label:v.label,value:v.options.find(o=>o.value===before[v.id]).label})),from:model.outcome(topic,before),to:model.outcome(topic,after)};
+}
+const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[\s，、,:：()（）“”"']/g,'');
+function scanRetell(topic,raw){
+  if(typeof raw!=='string'||!raw.trim()||raw.length>2000)throw Error('Retell must contain 1–2000 characters');
+  // Split complete statements, keeping commas so short cause phrases survive normalization.
+  const clauses=raw.match(/[^。！!？?；;\n.]+[。！!？?；;.]?/gu)||[];
+  return topic.relations.map(r=>{
+    const matched=[];
+    for(const sentence of clauses){
+      const value=normal(sentence), hit=(patterns)=>patterns.some(p=>value.includes(normal(p)));
+      const uncertain=/[“”「」『』]|例如|有人说|错误说法|如果有人|我不确定|不知道|可能|也许|或许|并非|并不是|不是说|不能说|错误的是|这是错误|不对|是不是|我猜|未必|难道|？|\?/.test(sentence);
+      if(hit(r.yes))matched.push({signal:uncertain?'unclear':'aligned',quote:sentence.trim()});
+      if(hit(r.no))matched.push({signal:uncertain?'unclear':'conflict',quote:sentence.trim()});
+    }
+    const kinds=new Set(matched.map(m=>m.signal));
+    let state=kinds.size===1?[...kinds][0]:kinds.size?'unclear':'unobserved';
+    // A phrase mentioning a direction without its control condition is not a complete explanation.
+    if(state==='aligned' && topic.id==='circuit'){
+      const fixed=r.id==='volts'?/固定电阻|电阻不变|同一电阻|电阻一定|电阻相同|保持电阻不变|定阻/ : /固定电压|电压不变|同一电压|电压一定|电压相同|保持电压不变|定压/;
+      if(!matched.some(m=>fixed.test(normal(m.quote))))state='unqualified';
+    }
+    return {id:r.id,from:r.from,to:r.to,label:r.label,rule:r.rule,state,evidence:matched.length?[...new Set(matched.map(m=>m.quote))].slice(0,3):[]};
+  });
+}
+function sourceRef(topic){return {id:topic.id,version:topic.revision??topic.id+'@legacy',citation:topic.source,scope:topic.scope};}
+function learningObject(topic,events=[]){
+  const ref=sourceRef(topic), records=events.filter(e=>e.object_id==='demo/'+topic.id);
+  return {schema_version:VERSION,object_id:'demo/'+topic.id,title:topic.title,source_refs:[ref],
+    explanation:{plain:topic.steps.map(s=>s.plain),technical:topic.steps.map(s=>s.formal)},
+    relations:topic.relations.map(({id,from,to,label,rule})=>({id,from,to,label,rule})),
+    steps:topic.steps.map(({title,focus})=>({title,anchor_id:focus})),
+    recall:{prompt:topic.recall},handoff:{
+      understand:{evidence_ids:records.filter(e=>e.kind==='prediction'||e.kind==='retell').map(e=>e.event_id)},
+      remember:{term_names:topic.terms.map(t=>t.name)},retrieve:{prompt:topic.recall,cue:'closed_scene'},
+      output:{task:'解释关系并说明成立条件',assessment:'not_certified'}
+    }};
+}
+function bundle(topics,events,include=true){return {schema_version:VERSION,kind:'understanding-lab-export',
+  objects:topics.map(t=>learningObject(t,include?events:[])),events:include?events:[]};}
+function normalizeImported(raw,topicIds){
+  if(!raw || !Array.isArray(raw.events)||raw.events.length>5000||!['0.1.0',VERSION].includes(raw.schema_version))throw Error('Unsupported export');
+  const out=[], seen=new Set();
+  const fields=['variables','answer','correct','expected','raw_answer','question','anchor_id','parent_id','prompt_level','assessment','related_to','changes','revision','text'];
+  for(const e of raw.events){
+    if(!e || typeof e.event_id!=='string'||e.event_id.length>90||!topicIds.has(e.object_id)||!['prediction','retell','followup','transfer','counterfactual'].includes(e.kind)||!Number.isFinite(Date.parse(e.at))||seen.has(e.event_id))continue;
+    const row={schema_version:VERSION,event_id:e.event_id,object_id:e.object_id,kind:e.kind,at:e.at,policy:'understanding-lab/imported_unverified',origin:'imported_unverified',source_version: typeof e.source_version==='string'?e.source_version.slice(0,300):''};
+    for(const k of fields)if(has(e,k)&&JSON.stringify(e[k])?.length<=6500&&(!['text','raw_answer','question','anchor_id','parent_id','revision'].includes(k)||e[k]===null||typeof e[k]==='string'))row[k]=e[k];
+    row.assessment='imported_unverified';
+    out.push(row);seen.add(e.event_id);
+  }
+  return out;
+}
+function appendUnique(base,extra){const known=new Set(base.map(e=>e.event_id));return [...base,...extra.filter(e=>{if(known.has(e.event_id))return false;known.add(e.event_id);return true})];}
+function rendererProjection(topic){
+ const terms=[...new Set(topic.relations.flatMap(r=>[r.from,r.to]))];
+ const lookup=Object.fromEntries(terms.map((n,i)=>[n,'n'+(i+1)]));
+ return {schema_version:'0.1.0',id:'demo/'+topic.id,title:topic.title,
+  raw:{sources:[sourceRef(topic)]},content:{truth:topic.relations.map(r=>r.rule),
+   relations:[{type:topic.id==='mortgage'?'compare':'cause',nodes:terms.map(n=>({id:lookup[n],label:n})),edges:topic.relations.map(r=>({from:lookup[r.from],to:lookup[r.to],label:r.label}))}],
+   exam_tasks:[{prompt:topic.recall,action:'retell'}]},
+  render:{mode:'first-learning',prompt:topic.recall},
+  policy:{id:'understanding-lab/projection-only',certifies_mastery:false}};
+}
+function sourceLines(text) {
+ if(typeof text!=='string'||text.trim().length<20||text.length>6500)throw Error('Source must contain 20–6500 characters');
+ return text.trim().split(/(?<=[。！？!?])|\n/u).map(x=>x.trim()).filter(Boolean).slice(0,36);
+}
+function cleanDraft(raw,source){
+ const lines=sourceLines(source), str=(v,n)=>typeof v==='string'&&v.trim().length>0&&v.length<=n;
+ if(!raw||!str(raw.title,70)||!Array.isArray(raw.nodes)||raw.nodes.length<2||raw.nodes.length>6||!Array.isArray(raw.edges)||raw.edges.length>10||!Array.isArray(raw.steps)||raw.steps.length!==3||!str(raw.recall,150))throw Error('Invalid draft');
+ const refs=v=>Array.isArray(v)&&v.length>0&&v.length<=3&&v.every(i=>Number.isInteger(i)&&i>=1&&i<=lines.length);
+ const keys=new Map();
+ const nodes=raw.nodes.map(n=>{if(!n||typeof n.id!=='string'||!id.test(n.id)||keys.has(n.id)||!str(n.label,28)||![1,2,3].includes(n.step))throw Error('Invalid draft node');const v={id:n.id,label:n.label,step:n.step};keys.set(v.id,v);return v;});
+ const edges=raw.edges.map(e=>{if(!e||!keys.has(e.from)||!keys.has(e.to)||e.from===e.to||!str(e.label,28)||![1,2,3].includes(e.step)||e.step<Math.max(keys.get(e.from).step,keys.get(e.to).step)||!refs(e.refs))throw Error('Invalid draft edge');return {from:e.from,to:e.to,label:e.label,step:e.step,refs:[...new Set(e.refs)]};});
+ if(!edges.length)throw Error('At least one sourced relationship required');
+ const steps=raw.steps.map(x=>{if(!x||!str(x.plain,150)||!str(x.technical,150)||!refs(x.refs))throw Error('Invalid draft step');return {plain:x.plain,technical:x.technical,refs:[...new Set(x.refs)]};});
+ return {title:raw.title,nodes,edges,steps,recall:raw.recall,lines,status:'model_draft_not_verified'};
+}
+const api={VERSION,tank,WATER_SCENE,assertGraph,counterfactual,scanRetell,sourceRef,learningObject,bundle,rendererProjection,sourceLines,cleanDraft,normalizeImported,appendUnique};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Lab=api;
+})(globalThis);
+</script><script>(()=>{
+'use strict';
+const data=JSON.parse(document.querySelector('#content').textContent),u=data.ui,M=globalThis.UnderstandingModel;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const T=(x,y,s,cls='label',anchor='middle')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`;
+const circle=(x,y,r,cls='paper')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>`;
+const rect=(x,y,w,h,cls='paper',r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${cls}"/>`;
+const path=(d,cls='wire',rest='')=>`<path d="${d}" class="${cls}" ${rest}/>`;
+const g=(content,step)=>`<g${step?` data-step="${step}"`:''}>${content}</g>`;
+let svgSerial=0;const wrapSVG=(body,h=300)=>{const marker='arrow'+(++svgSerial);return `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${esc(topic.title)}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="${marker}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#32665b"/></marker></defs>${body.replaceAll("url(#a)","url(#"+marker+")")}</svg>`};
+let topic=data.topics.find(t=>t.id==='water')??data.topics[0],state=M.defaults(topic),stage='learn',step=1,term=null,choice=null,verdict=null,baseline=null,recallText='',status='';
+let events=[];try{events=JSON.parse(localStorage.getItem('understanding-lab.events')||'[]');if(!Array.isArray(events))events=[]}catch{}
+const append=(e)=>{events.push(e);try{localStorage.setItem('understanding-lab.events',JSON.stringify(events));return true}catch{return false}};
+const labels={personA:'\u7532',personB:'\u4e59',contract:'\u62b5\u62bc\u5408\u540c',effective:'\u6709\u6548',house:'\u7532\u7684\u623f\u5c4b',gate:'\u62b5\u62bc\u767b\u8bb0',right:'\u62b5\u62bc\u6743',yet:'\u672a\u8bbe\u7acb',yes:'\u5df2\u8bbe\u7acb',registered:'\u5df2\u767b\u8bb0',pending:'\u672a\u767b\u8bb0',agreement:'\u4e24\u4eba\u7684\u7ea6\u5b9a',property:'\u623f\u5c4b\u4e0a\u7684\u6743\u5229',voltage:'\u7535\u6e90',resistance:'\u7535\u963b',current:'\u7535\u6d41',unknown:'\u5f85\u9884\u6d4b',scope:'\u6a21\u578b\u524d\u63d0'};
+function person(x,y,label){return circle(x,y,21)+`<circle cx="${x}" cy="${y-5}" r="6" fill="#62827b"/><path d="M${x-12} ${y+12}Q${x-12} ${y+1} ${x} ${y+1}Q${x+12} ${y+1} ${x+12} ${y+12}Z" fill="#62827b"/>`+T(x,y+42,label)}
+function mortgageSvg(out,mode,focus){const reg=state.registered==='yes',hidden=mode==='predict',isLearn=mode==='learn';let result=hidden?null:out;const valid=result!=='invalid';const active=result==='established';const undetermined=hidden||result==='invalid';
+let body=T(14,23,'01  '+labels.agreement,'minor','start')+rect(8,35,344,100,'area',8)+path('M63 76H297',valid?'wire':'warn')+person(40,76,labels.personA)+person(320,76,labels.personB)+rect(111,51,138,51,'paper')+T(180,72,labels.contract)+T(180,91,valid?labels.effective:'\u65e0\u6548','minor');
+body+=g(T(14,163,'02  '+labels.property,'minor','start')+rect(8,176,344,111,'area',8)+`<g transform="translate(55 218)"><path d="M-34 0L0 -28L34 0Z" fill="#a77759" stroke="#8f694d"/><rect x="-27" y="0" width="54" height="34" class="house"/><rect x="-7" y="14" width="14" height="20" fill="#987c58"/><rect x="-20" y="6" width="10" height="11" fill="#779591"/></g>`+T(55,275,labels.house,'minor'),2);
+body+=g(path('M95 227H153',reg?'wire':'ghost')+rect(153,199,58,55,reg?'paper':'area')+T(182,220,labels.gate,'minor')+T(182,240,reg?labels.registered:labels.pending,'minor')+path('M211 227H269',active?'wire':'ghost',active?'marker-end="url(#a)"':'')+circle(302,227,27,active?'paper':'area')+T(302,223,labels.right,'minor')+T(302,241,undetermined?(hidden?labels.unknown:'\u672a\u5224\u65ad'):active?labels.yes:labels.yet,'minor'),3);
+if(focus==='contract')body+=g(`<rect x="109" y="49" width="142" height="55" rx="8" fill="none" stroke="#b48746" stroke-width="3"/>`,'1-1');
+if(focus==='property')body+=g(`<rect x="10" y="178" width="340" height="107" rx="8" fill="none" stroke="#b48746" stroke-width="3"/>`,'2-2');
+if(focus==='gate')body+=g(`<rect x="151" y="197" width="62" height="59" rx="8" fill="none" stroke="#b48746" stroke-width="3"/>`,'3-3');
+return wrapSVG(body,300)}
+function circuitSvg(out,mode,focus){let hidden=mode==='predict',amp=Number(out)||0;let body=rect(12,12,336,276,'area',12)+path('M72 91H288V231H72V168M72 130V91','wire')+path('M49 130H95M58 150H86','wire')+path('M72 150V168','wire')+T(72,48,labels.voltage)+T(72,67,state.voltage+' V','minor');
+body+=g(rect(237,121,102,73,'paper')+T(288,144,labels.resistance)+T(288,170,state.resistance+' \u03a9'),2);
+body+=g(path('M129 91H230','wire','marker-end="url(#a)"')+`<path d="M128 231H230" stroke="#32665b" stroke-width="${hidden?3:amp*2+2}" stroke-linecap="round"/>`+T(180,193,labels.current)+T(180,211,hidden?labels.unknown:out+' A'),3);
+let box={voltage:[34,32,76,140],resistance:[235,119,106,77],current:[122,174,116,45]}[focus];if(box)body+=g(`<rect x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}" rx="8" fill="none" stroke="#b48746" stroke-width="3"/>`,focus==='voltage'?'1-1':focus==='resistance'?'2-2':'3-3');return wrapSVG(body,300)}
+const diagram=visual;
+function button(label,action,cls='',attrs=''){return `<button type="button" class="${cls}" data-action="${action}" ${attrs}>${esc(label)}</button>`}
+function formal(text){return `<div class="formal"><div class="eyebrow">${u.formal}</div><p>${esc(text)}</p></div>`}
+function variableControls(){return topic.vars.map(v=>`<div class="group"><label>${esc(v.label)}</label><div class="controls">${v.options.map(o=>button(o.label,'var','',`data-key="${esc(v.id)}" data-value="${esc(o.value)}" aria-pressed="${state[v.id]===o.value}"`)).join('')}</div></div>`).join('')}
+function terms(){return `<div class="line"></div><div class="eyebrow">${u.help}</div><div class="termrow">${topic.terms.map((t,i)=>button(t.name,'term','',`data-index="${i}" aria-pressed="${term===i}"`)).join('')}</div>${term===null?'':`<div class="termnote"><strong>${esc(topic.terms[term].name)}</strong><p>${esc(topic.terms[term].plain)}</p><small>${esc(topic.terms[term].question)}</small>${button(u.ask,'copy')}</div>`}`}
+function sources(){return `<details><summary>${u.source}</summary><p>${esc(topic.source)}</p><p>${esc(topic.scope)}</p>${topic.id==='mortgage'?'<p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html" target="_blank" rel="noopener noreferrer">\u6cd5\u6761\u5168\u6587</a></p>':''}</details>`}
+function renderCore(){
+ $('#brand').textContent=u.brand;$('#tag').textContent=u.tag;$('#local').textContent=u.local;$('#export').textContent=u.export;$('#export').disabled=events.length===0;
+ $('#topicTag').textContent=topic.tag;$('#heading').textContent=stage==='rebuild'?u.rebuild:topic.title;$('#intro').textContent=stage==='rebuild'?'':topic.intro;
+ $('#topics').innerHTML=data.topics.map(t=>`<option value="${esc(t.id)}"${t.id===topic.id?' selected':''}>${esc(t.title)}</option>`).join('');
+ const phases=[['learn',u.learn],['experiment',u.experiment],['predict',u.predict],['rebuild',u.rebuild]];
+ $('#toolbar').innerHTML=phases.map(([id,label])=>button(label,'stage','',`data-value="${id}" aria-pressed="${stage===id}"`)).join('');
+ const r=M.outcome(topic,state),learn=stage==='learn',experiment=stage==='experiment',prediction=stage==='predict',rebuild=stage==='rebuild';
+ if(rebuild){$('#scene').innerHTML='';$('#scene').classList.add('hidden');$('#lesson').classList.remove('hidden');$('#lesson').innerHTML=`<div class="eyebrow">${u.closed}</div><h2 class="title">${esc(topic.recall)}</h2><textarea id="recall" placeholder="${u.placeholder}" aria-label="${u.rebuild}">${esc(recallText)}</textarea><div class="actions">${button(u.submit,'save','primary',recallText.trim()?'':'disabled')}${button(u.recall,'stage','',`data-value="experiment"`)}</div><div class="status" role="status">${esc(status)}</div><p class="status">${u.privacy}</p>`;return}
+ $('#scene').classList.remove('hidden');$('#lesson').classList.remove('hidden');
+ const conceal=prediction&&!verdict;
+ $('#scene').innerHTML=`<div class="diagram" id="drawing">${diagram(conceal?null:r.answer,conceal?'predict':learn?'learn':'experiment',learn?topic.steps[step-1].focus:null)}</div>${conceal?'':`<div class="legend">${topic.legend.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`}${learn?'':variableControls()}${conceal?'':sources()}`;
+ $('#drawing').querySelectorAll('[data-step]').forEach(x=>{x.style.display=M.visible(x.getAttribute('data-step'),learn?step:99)?'':'none'});
+ if(learn){const st=topic.steps[step-1];$('#lesson').innerHTML=`<div class="eyebrow">${u.learn} &nbsp; ${step} / ${topic.steps.length}</div><h2 class="title">${esc(st.title)}</h2><p class="lead">${esc(st.plain)}</p>${formal(st.formal)}${terms()}<div class="actions">${button(u.prev,'prev','',step===1?'disabled':'')}${button(step===topic.steps.length?u.try:u.next,'next','primary')}</div>`}
+ if(experiment){$('#lesson').innerHTML=`<div class="eyebrow">${u.changed}</div><h2 class="title">${esc(r.title)}</h2><p class="lead">${esc(r.plain)}</p><div class="formal"><div class="eyebrow">${u.constant}</div><strong>${esc(r.constant)}</strong></div>${formal(r.formal)}${baseline?`<p class="status">${esc(baseline.title)} &rarr; ${esc(r.title)}</p>`:''}${terms()}<div class="actions">${button(u.predict,'stage','primary','data-value="predict"')}${button(u.rebuild,'stage','','data-value="rebuild"')}</div>`}
+ if(prediction){if(!verdict){$('#lesson').innerHTML=`<div class="eyebrow">${u.predict}</div><h2 class="title">${esc(topic.question)}</h2>${topic.choices.map(c=>button(c.label,'choice','choice',`data-value="${esc(c.id)}" aria-pressed="${choice===c.id}"`)).join('')}<div class="actions">${button(u.show,'check','primary',choice===null?'disabled':'')}</div>`}
+ else{$('#lesson').innerHTML=`<div class="feedback ${verdict.correct?'good':'bad'}">${verdict.correct?u.correct:u.wrong}</div><div class="comparison"><div><div class="eyebrow">${u.your}</div><strong>${esc(topic.choices.find(c=>c.id===verdict.answer).label)}</strong>${diagram(verdict.answer,'comparison')}</div><div><div class="eyebrow">${u.expected}</div><strong>${esc(r.title)}</strong>${diagram(r.answer,'experiment')}</div></div><p class="lead">${esc(r.plain)}</p>${formal(r.formal)}<div class="actions">${button(u.again,'again')}${button(u.rebuild,'stage','primary','data-value="rebuild"')}</div><div class="status">${esc(status)}</div>`}}
+}
+const L=globalThis.Lab;
+let time=1, playing=0, locked=null, compare=null, activeAnchor=null, noteText='', noteParent=null, retell=null, aiResult=null, aiBusy=false, ctl=null, transfer='', memory=null;
+const retellLabels={aligned:'命中关系和条件',conflict:'检测到相反说法',unobserved:'没有识别出这条关系',unclear:'有歧义，需复核',unqualified:'方向匹配，条件未识别'};
+const addonBtn=(label,action,attrs='',cls='')=>button(label,action,cls,attrs);
+function stopPlay(){clearInterval(playing);playing=0;}
+function moveTo(id,from=''){
+ const item=data.topics.find(x=>x.id===id);
+ if(!item)return;
+ if(from)saveEvent('transfer',{related_to:item.id,assessment:'navigation_only'});
+ topic=item;state=M.defaults(topic);recallText='';baseline=null;transfer=from;setStage('learn');
+}
+function saveEvent(kind,extra){return append(M.event(topic,kind,{...extra,schema_version:L.VERSION,policy:'understanding-lab/local-v0.2',revision:L.sourceRef(topic).version}));}
+function waterSvg(out,mode,focus,viewState){
+ const hidden=mode==='predict', learning=mode==='learn', r=learning?0:time;
+ const result=L.tank(viewState,r),natural=L.tank(viewState,1)[1]-4;
+ const dir={rise:1,fall:-1,flat:0}[out];
+ const alternative=!hidden&&mode==='comparison'&&dir!==undefined&&dir!==Math.sign(natural);
+ const level=hidden?4:alternative?Math.max(0,Math.min(10,4+dir*2)):result.at(-1);
+ const points=result.map((v,i)=>[54+44*i,276-4.1*v]);
+ const node=(id,html)=>{const n=L.WATER_SCENE.nodes.find(x=>x.id===id);return g(`<g data-node="${id}" data-anchor="${topic.anchorNotes[id]?id:'stock'}">${html}</g>`,String(n.step));};
+ const marker='waterArrow'+(++svgSerial);
+ const body=`<defs><marker id="${marker}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#176e79"/></marker></defs>`
+ +node('stock',rect(108,83,144,107,'paper',8)+`<rect class="water" x="113" y="${185-level*9}" width="134" height="${level*9}" rx="2"/>`+T(180,141,hidden?'起点 4 L':alternative?'你的方向示意':`${level} / 10 L`))
+ +node('inflow',T(58,38,'进水流量','minor')+T(58,57,viewState.inflow+' L/s')+`<path data-edge="fill" class="waterpath" d="M32 78H130V106" marker-end="url(#${marker})"/>`)
+ +node('outflow',T(303,96,'出水能力','minor')+T(303,115,viewState.outflow+' L/s')+`<path data-edge="drain" class="waterpath${level===0&&!hidden?' idle':''}" d="M247 167H320" marker-end="url(#${marker})"/>`)
+ +node('boundary',T(180,211,hidden?'先选变化方向':learning?'流量差积成存量':alternative?'非规则结果':`第 ${r} 秒 · ${level===10?'到达上限':level===0?'到达下限':'在容量范围内'}`,'minor'))
+ +(!hidden&&!learning&&!alternative?g(`<path class="axis" d="M54 230V276H320"/><path class="waterpath" d="${points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ')}"/>`+points.map(([x,y])=>circle(x,y,3,'accent')).join('')+T(30,239,'10 L','minor')+T(30,275,'0 L','minor')+T(54,292,'0 s','minor')+T(318,292,'6 s','minor'),'3'):'');
+ return wrapSVG(body,(learning||hidden||alternative)?226:300);
+}
+function visual(out,mode,focus,viewState=state) {
+ if(topic.id==='water')return waterSvg(out,mode,focus,viewState);
+ const keep=state;try{state=viewState;return topic.id==='mortgage'?mortgageSvg(out,mode,focus):circuitSvg(out,mode,focus);}finally{state=keep}
+}
+function retellHTML(){
+ if(!retell)return '';
+ const cells=retell.analysis.map(r=>`<div class="note-item"><strong>${esc(r.from)} → ${esc(r.to)}</strong> <span class="pill ${r.state}">${retellLabels[r.state]}</span>${r.evidence.map(x=>`<p>「${esc(x)}」</p>`).join('')}</div>`).join('');
+ const reference=retell.analysis.map(r=>`<div class="note-item"><strong>${esc(r.from)} → ${esc(r.to)}</strong><p>${esc(r.rule)}</p></div>`).join('');
+ const repair=retell.analysis.find(r=>r.state==='conflict')||retell.analysis.find(r=>r.state==='unqualified')||retell.analysis.find(r=>r.state==='unobserved'||r.state==='unclear');
+ if(modeRetell==='retry')return '';
+ return `<section class="labbox"><p class="eyebrow">复述后 · 关系对照</p><p class="micro">左图只使用你刚提交的原话。当前离线版只识别有限句式；没有匹配不等于你没有理解。</p>
+ <div class="perspective"><section aria-label="你的模型"><h3>你的关系图</h3>${cells}</section><section aria-label="参考模型"><h3>参考关系图</h3>${reference}</section></div>
+ <p class="micro">依据：${esc(topic.source)}　${esc(topic.scope)}</p>
+ <p class="sys">${repair?'下一次只补这一处：'+esc(repair.from)+'和'+esc(repair.to)+'是怎样连接的？什么条件下这句话不成立？':'这些句式已匹配。试着换一个例子，重讲一次，不据此判定掌握。'}</p>
+ <div class="actions">${addonBtn('收起对照，再解释','retell-retry','','primary')}${addonBtn('交给已配置的模型复核','retell-ai')}</div>${aiPanel()}</section>`;
+}
+let modeRetell='normal', aiConfirm=null;
+function aiPanel(){
+ if(aiConfirm)return `<div class="sys"><p>将发送当前${aiConfirm.kind==='retell'?'这段复述':'这条追问'}与本课的公开依据给已配置模型，不发送历史记录。</p><div class="actions">${addonBtn('确认发送','ai-send','','primary')}${addonBtn('不发送','ai-reject')}</div></div>`;
+ if(aiBusy)return '<div class="sys" role="status">正在请求模型… '+addonBtn('取消请求','ai-cancel')+'</div>';
+ if(!aiResult)return '';
+ if(aiResult.error)return `<p class="sys" role="status">${esc(aiResult.error)}</p>`;
+ return `<div class="sys" role="status"><strong>模型辅助 · 不作为来源或掌握判定</strong><p>${esc(aiResult.plain)}</p><p>${esc(aiResult.technical)}</p><ul>${aiResult.evidence.map(x=>`<li>所引课程原句：${esc(x)}</li>`).join('')}</ul></div>`;
+}
+const anchorNames={contract:'合同',property:'房屋关系',gate:'登记',voltage:'电压',resistance:'电阻',current:'电流',inflow:'进水',outflow:'出水',stock:'水量'};
+function anchorsHTML(){
+ const known=topic.steps.map(x=>x.focus), shown=stage==='learn'?known.slice(0,step):known;
+ return `<div class="rail"><div class="eyebrow">把问题钉在图上</div><div class="termrow">${shown.map(id=>addonBtn(anchorNames[id]??id,'anchor',`data-value="${esc(id)}" aria-pressed="${activeAnchor===id}"`)).join('')}</div>${activeAnchor?notesHTML():''}</div>`;
+}
+function notesHTML(){
+ const notes=events.filter(e=>e.kind==='followup'&&e.object_id==='demo/'+topic.id&&e.anchor_id===activeAnchor).slice(-12);
+ const item=n=>`<div class="note-item"><p>${esc(typeof n.text==='string'?n.text:'')}</p>${addonBtn('在这条下追问','note-reply',`data-value="${esc(n.event_id)}"`)}</div>`;
+ return `<div class="labbox"><h3 class="title">${esc(anchorNames[activeAnchor]??activeAnchor)}</h3><p>${esc(topic.anchorNotes[activeAnchor])}</p>${notes.map(item).join('')}
+ ${noteParent?`<p class="micro">回复：${esc((notes.find(n=>n.event_id===noteParent)?.text??'').slice(0,80))}</p>`:''}<label for="note">记下这一步的问题</label><textarea id="note" maxlength="800" placeholder="具体是哪一个关系说不通？">${esc(noteText)}</textarea><div class="actions">${addonBtn('钉在图上','note-save','','primary')}${addonBtn('让模型解释这一步','note-ai')}</div>${memory?`<p class="micro" role="status">${esc(memory)}</p>`:''}${aiPanel()}</div>`;
+}
+function sandboxHTML(){
+ const lock=topic.vars.find(v=>v.id===locked);
+ const chosen=compare;
+ return `<section class="labbox"><div class="eyebrow">实验控制台</div><h3 class="title">只改一件事</h3>
+ <p class="micro">${lock?'已锁定 '+esc(lock.label)+'；另一项仍可改变。':'在上方切换一项，下面保留对照。可锁定一个变量，避免误改。'}</p>
+ <div class="termrow">${topic.vars.length>1?topic.vars.map(v=>addonBtn('锁定 '+v.label,'lock',`data-value="${esc(v.id)}" aria-pressed="${locked===v.id}"`)).join(''):''}${addonBtn('恢复初始设定','reset-exp')}</div>
+ ${chosen?`<div class="comparehead"><div><span class="eyebrow">如果没改</span><strong class="comparison-label">${esc(chosen.from.title)}</strong></div><div><span class="eyebrow">只改 ${esc(topic.vars.find(v=>v.id===chosen.key).label)}</span><strong class="comparison-label">${esc(chosen.to.title)}</strong></div></div><p class="micro">${chosen.held.length?'保持不变：'+esc(chosen.held.map(x=>x.label+' '+x.value).join('；')):'除这个开关外，前提不动。'}</p>`:''}
+ ${topic.id==='water'?`<label for="time">时间切片 · <output id="time-label">${time} s</output></label><input type="range" id="time" min="0" max="6" value="${time}" aria-label="水箱时间"><p class="micro" id="timeline-reading">此刻存量：${L.tank(state,time).at(-1)} L</p><div class="termrow">${addonBtn(playing?'暂停时间':'播放 6 秒','play')}${addonBtn('第 0 秒','zero')}</div>`:''}
+ </section>`;
+}
+function routeHTML(){
+ if(!topic.related?.length)return '';
+ const link=data.topics.find(t=>t.id===topic.related[0]);
+ const message=topic.id==='mortgage'?'复用「保持前提不变、只替换一个条件」；换到电路中，结论不再是法律状态。':'复用「输入 → 中介关系 → 结果」；水量是累积量，电流不是。不要照搬公式。';
+ return `<div class="rail"><div class="eyebrow">${transfer?'从 '+esc(data.topics.find(t=>t.id===transfer)?.title??'上一课')+' 迁入':'跨知识点 · 同一推理动作'}</div><p class="micro">${esc(message)}</p>${addonBtn('把变量法带到：'+link.title,'transfer',`data-value="${esc(link.id)}"`,'related')}</div>`;
+}
+function render(){
+ renderCore();
+ $('#lesson').classList.toggle('retell',stage==='rebuild');
+ if(stage==='rebuild'){
+   $('#recall').maxLength=2000;
+   $('#lesson').insertAdjacentHTML('beforeend',retellHTML());
+   return;
+ }
+ if(stage==='predict')return;
+ const drawer=$('#drawing');
+ if(stage==='learn')drawer?.insertAdjacentHTML('afterend',`<div class="mobile-step">${addonBtn(step===topic.steps.length?u.try:u.next,'scene-next','','primary')}</div>`);
+ drawer?.insertAdjacentHTML('beforebegin',`<div class="scene-toolbar"><span class="eyebrow">结构图 · ${stage==='learn'?'渐进展开':'变量联动'}</span><span class="token">${stage==='learn'?String(step).padStart(2,'0')+' / '+String(topic.steps.length).padStart(2,'0'):'LIVE MODEL'}</span></div>`);
+ $('#scene').insertAdjacentHTML('beforeend',stage==='experiment'?sandboxHTML():'');
+ $('#lesson').insertAdjacentHTML('beforeend',anchorsHTML()+routeHTML());
+ if(locked)for(const b of document.querySelectorAll(`[data-action="var"][data-key="${locked}"]`))b.disabled=true;
+}
+const providerErrors={not_configured:'还没有启用模型。离线功能仍然可用。请通过本机 Node 服务配置模型。',invalid_output:'模型没有给出可核对的课程原句，本次结果未采用。',rate_limit:'模型额度或请求频率受限。',auth:'模型认证失败，请检查本机配置。',timeout:'模型请求超时。',unavailable:'模型暂不可用。'};
+async function sendAI(request){
+ if(!/^https?:$/.test(location.protocol)){aiConfirm=null;aiResult={error:providerErrors.not_configured};render();return;}
+ const controller=new AbortController();ctl=controller;aiConfirm=null;aiBusy=true;aiResult=null;render();
+ try{
+   const response=await fetch('/api/tutor',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify(request)});
+   const v=await response.json();
+   if(ctl===controller)aiResult=response.ok?v:{error:providerErrors[v.error]??providerErrors.unavailable};
+ }catch(e){if(ctl===controller)aiResult={error:e.name==='AbortError'?'已取消。':providerErrors.not_configured};}
+ finally{if(ctl===controller){aiBusy=false;ctl=null;render();}}
+}
+function clearAI(){ctl?.abort();ctl=null;aiBusy=false;aiConfirm=null;aiResult=null;}
+function redrawWater(){
+ const d=$('#drawing');
+ if(!d||topic.id!=='water')return;
+ const next=L.tank(state,time).at(-1), w=d.querySelector('.water');
+ if(w){w.setAttribute('y',185-next*9);w.setAttribute('height',next*9);}
+ // Update the graph and labels without replacing the timeline or its focus.
+ const label=d.querySelector('[data-node="stock"] text');if(label)label.textContent=next+' / 10 L';
+ const boundary=d.querySelector('[data-node="boundary"] text');if(boundary)boundary.textContent='第 '+time+' 秒 · '+(next===10?'到达上限':next===0?'到达下限':'在容量范围内');
+ const line=d.querySelector('path.axis')?.nextElementSibling;if(line){line.setAttribute('d',L.tank(state,time).map((v,i)=>(i?'L':'M')+(54+44*i)+' '+(276-4.1*v)).join(' '));const dots=line.parentNode.querySelectorAll('circle'); for(const dot of dots)dot.remove();L.tank(state,time).forEach((v,i)=>line.insertAdjacentHTML('afterend',circle(54+44*i,276-4.1*v,3,'accent')));}
+ const out=d.querySelector('[data-edge="drain"]');out?.classList.toggle('idle',next===0);
+ const slider=$('#time');if(slider)slider.value=time;const tag=$('#time-label');if(tag)tag.textContent=time+' s';const reading=$('#timeline-reading');if(reading)reading.textContent='此刻存量：'+next+' L';
+}
+
+function setStage(s){stopPlay();clearAI();activeAnchor=null;noteParent=null;noteText='';memory=null;time=1;locked=null;compare=null;retell=null;modeRetell='normal';stage=s;choice=null;verdict=null;term=null;status='';if(s==='learn'){step=1;state=M.defaults(topic);baseline=null}render()}
+$('#topics').addEventListener('change',e=>{moveTo(e.target.value)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const d=b.dataset;switch(d.action){
+case 'stage':setStage(d.value);break;
+case 'scene-next':case 'next':if(step<topic.steps.length){step++;term=null;activeAnchor=null;clearAI();render()}else setStage('experiment');break;
+case 'prev':step=Math.max(1,step-1);term=null;activeAnchor=null;clearAI();render();break;
+case 'var':if(locked===d.key||state[d.key]===d.value)break;stopPlay();compare=L.counterfactual(topic,state,d.key,d.value,M);baseline=null;state=compare.after;choice=null;verdict=null;status='';if(stage==='experiment')saveEvent('counterfactual',{changes:{before:compare.before,after:compare.after,key:compare.key},assessment:'simulation_only'});render();break;
+case 'term':term=term===Number(d.index)?null:Number(d.index);render();break;
+case 'copy':{const text=topic.title+'\n'+topic.terms[term].question+'\n'+topic.source;try{await navigator.clipboard.writeText(text);b.textContent=u.copied}catch{b.textContent=u.copyFail}break}
+case 'choice':choice=d.value;render();break;
+case 'check':if(choice===null||verdict)return;verdict=M.predict(topic,state,choice);status=saveEvent('prediction',{variables:{...state},...verdict,prompt_level:'supported_or_previously_revealed',assessment:'deterministic_choice'})?'':u.notSaved;render();break;
+case 'again':choice=null;verdict=null;status='';render();break;
+case 'save':if(!recallText.trim()||recallText.length>2000)return;retell={raw:recallText,analysis:L.scanRetell(topic,recallText)};modeRetell='normal';clearAI();status=saveEvent('retell',{raw_answer:recallText,question:topic.recall,prompt_level:'closed_scene_after_learning',assessment:'heuristic_not_mastery'})?u.saved:u.notSaved;recallText='';render();break;
+case 'retell-retry':modeRetell='retry';retell=null;clearAI();status='对照已收起。用自己的话重新解释。';render();$('#recall').focus();break;
+case 'retell-ai':if(retell){aiConfirm={topic:topic.id,kind:'retell',text:retell.raw};render()}break;
+case 'note-ai':if(noteText.trim()){aiConfirm={topic:topic.id,kind:'followup',anchor:activeAnchor,text:noteText.trim()};render()}else{memory='先写一句你想追问的内容。';render();$('#note')?.focus();}break;
+case 'ai-send':if(aiConfirm)await sendAI(aiConfirm);break;
+case 'ai-reject':clearAI();render();break;
+case 'ai-cancel':ctl?.abort();break;
+case 'anchor':activeAnchor=activeAnchor===d.value?null:d.value;noteText='';noteParent=null;memory=null;clearAI();render();if(activeAnchor)$('#note')?.focus();break;
+case 'note-save':if(activeAnchor&&noteText.trim()){memory=saveEvent('followup',{anchor_id:activeAnchor,parent_id:noteParent,text:noteText.trim(),assessment:'learner_question'})?'已保存在这个节点。':u.notSaved;noteText='';noteParent=null;render();}break;
+case 'note-reply':noteParent=d.value;render();$('#note')?.focus();break;
+case 'lock':locked=locked===d.value?null:d.value;render();break;
+case 'reset-exp':stopPlay();state=M.defaults(topic);locked=null;compare=null;time=1;render();break;
+case 'transfer':moveTo(d.value,topic.id);break;
+case 'play':if(playing){stopPlay();render();break;}time=0;render();playing=setInterval(()=>{time++;redrawWater();if(time>=6){stopPlay();const btn=$('[data-action="play"]');if(btn)btn.textContent='播放 6 秒';}},700);$('[data-action="play"]').textContent='暂停时间';break;
+case 'zero':stopPlay();time=0;render();break;
+case 'export':case 'export-objects':case 'export-renderer':{const withEvents=d.action==='export';const file=new Blob([JSON.stringify(d.action==='export-renderer'?L.rendererProjection(topic):L.bundle(data.topics,events,withEvents),null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=d.action==='export-renderer'?'visual-learning-object.json':withEvents?'understanding-lab-records.json':'understanding-lab-objects.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);break}
+case 'import':$('#import-file').click();break;
+}});
+document.addEventListener('click',e=>{const anchor=e.target.closest('#drawing [data-anchor]');if(!anchor||stage==='predict')return;activeAnchor=anchor.dataset.anchor;noteText='';noteParent=null;memory=null;clearAI();render();$('#note')?.focus();});
+document.addEventListener('input',e=>{if(e.target.id==='note')noteText=e.target.value.slice(0,800);if(e.target.id==='time'){stopPlay();time=Number(e.target.value);redrawWater();const p=$('[data-action="play"]');if(p)p.textContent='播放 6 秒';}if(e.target.id==='recall'){recallText=e.target.value;const b=$('[data-action="save"]');if(b)b.disabled=!recallText.trim()}});
+data.topics.forEach(M.validate);
+$('#foot').textContent=u.noAI+' '+u.privacy;
+$('#foot').insertAdjacentHTML('afterend','<div class="termrow"><button type="button" data-action="export-objects">仅导出 Learning Objects</button><button type="button" data-action="export-renderer">导出本课到视觉学习格式</button><button type="button" data-action="import">导入本地记录</button><input id="import-file" class="hidden" type="file" accept=".json,application/json"></div><p id="import-status" role="status"></p>');
+$('#import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2_000_000)throw Error('too big');const incoming=L.normalizeImported(JSON.parse(await file.text()),new Set(data.topics.map(t=>'demo/'+t.id)));const before=events.length;events=L.appendUnique(events,incoming);let msg='导入 '+(events.length-before)+' 条来源未验证的记录。';try{localStorage.setItem('understanding-lab.events',JSON.stringify(events));}catch{msg+=u.notSaved;}$('#import-status').textContent=msg;render();}catch{$('#import-status').textContent='无法导入：文件过大或格式不受支持。';}finally{e.target.value='';}});
+render();
+})();
+</script><script>(()=>{
+'use strict';
+const L=globalThis.Lab,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const demo='一本书只能借给一个人。图书离开书架时，状态从可借变成借出。归还入库后，同一本书再次可借。这里不考虑预约与遗失。';
+const example={title:'图书借还：状态如何转移',nodes:[{id:'book',label:'可借',step:1},{id:'borrowed',label:'借出',step:2},{id:'returned',label:'恢复可借',step:3}],
+ edges:[{from:'book',to:'borrowed',label:'借出登记',step:2,refs:[2]},{from:'borrowed',to:'returned',label:'归还入库',step:3,refs:[3]}],
+ steps:[{plain:'书在书架，可以借。',technical:'初始状态：可借。',refs:[1,2]},{plain:'同一本书已经被借走，别人不能借同一册。',technical:'从可借状态转至借出状态。',refs:[1,2]},{plain:'收到已归还的书，再让它回到可借。',technical:'归还入库触发借出 → 可借。',refs:[3]}],
+ recall:'不看图，用自己的话解释同一本书先后经历了什么状态。'};
+let draft=null,step=1,pending=null,plainSample=false;
+const studio=$('#draft-studio');
+const controls={
+  open:$('#open-studio'),s:$('#draft-source'),confirm:$('#draft-confirm'),send:$('#draft-send'),cancel:$('#draft-cancel'),
+  error:$('#draft-status'),result:$('#draft-result'), sample:$('#draft-example')
+};
+function announce(s){controls.error.textContent=s;}
+function resetConfirmation(){controls.confirm.hidden=true;}
+function updateBusy(b){controls.send.disabled=b;controls.s.disabled=b;controls.sample.disabled=b;controls.cancel.hidden=!b;}
+controls.open.onclick=()=>studio.showModal();
+$('#draft-close').onclick=()=>studio.close();
+studio.addEventListener('close',()=>{pending?.abort();resetConfirmation();});
+controls.sample.onclick=()=>{controls.s.value=demo;plainSample=true;draft=L.cleanDraft(example,demo);step=1;resetConfirmation();announce('已载入公开合成样例，没有发送请求。');render();};
+controls.send.onclick=()=>{
+ const s=controls.s.value;
+ try{L.sourceLines(s);}catch{announce('请粘贴 20–6500 字符的资料。');return;}
+ if(!/^https?:$/.test(location.protocol)){announce('单文件版不连接模型。可先载入离线样例，或使用本机 Node 服务。');return;}
+ controls.confirm.hidden=false;announce('');
+};
+$('#draft-no').onclick=resetConfirmation;
+controls.cancel.onclick=()=>pending?.abort();
+$('#draft-yes').onclick=async()=>{
+ const source=controls.s.value;resetConfirmation();const controller=new AbortController();pending=controller;
+ updateBusy(true);announce('正在依据资料组织关系…');
+ try{
+   const r=await fetch('/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source}),signal:controller.signal});
+   const result=await r.json();
+   if(!r.ok){announce(result.error==='not_configured'?'本机模型未配置。离线课程和公开样例仍可使用。':result.error==='invalid_output'?'模型没有给出合法的分步关系与来源行号。':result.error==='rate_limit'?'模型额度或频率受限。':'本次模型生成未成功。');return;}
+   plainSample=false;draft=L.cleanDraft(result,source);step=1;announce('结构和行号已校验。请核对每一步的含义是否与原文一致。');render();
+ }catch(e){announce(e.name==='AbortError'?'已取消。':'暂时无法请求模型，请检查本机服务。');}
+ finally{pending=null;updateBusy(false);}
+};
+function graph(){
+ const drawW=350, rowH=78, height=Math.ceil(draft.nodes.length/2)*rowH+20;
+ const pos=Object.fromEntries(draft.nodes.map((n,i)=>[n.id,[i%2===0?85:265,Math.floor(i/2)*rowH+46]]));
+ const visible=new Set(draft.nodes.filter(n=>n.step<=step).map(n=>n.id));
+ const edges=draft.edges.filter(e=>e.step<=step).map((e,i)=>{
+  const [x,y]=pos[e.from],[u,v]=pos[e.to];const sx=u-x,sy=v-y,len=Math.hypot(sx,sy);
+  const border=Math.min(sx===0?Infinity:62/Math.abs(sx),sy===0?Infinity:28/Math.abs(sy));
+  const gap=4/len, from=border+gap,to=1-border-gap;
+  return `<path d="M${x+sx*from} ${y+sy*from}L${x+sx*to} ${y+sy*to}" class="wire" marker-end="url(#draft-arrow)"><title>${esc(e.label)}</title></path>`;
+ }).join('');
+ const nodes=draft.nodes.filter(n=>visible.has(n.id)).map(n=>{
+  const [x,y]=pos[n.id],chars=Array.from(n.label);const parts=[];
+  while(chars.length)parts.push(chars.splice(0,9).join(''));
+  return `<g data-draft-node="${esc(n.id)}"><rect x="${x-62}" y="${y-28}" width="124" height="56" rx="8" class="paper"/>${parts.map((word,i)=>`<text x="${x}" y="${y+5+(i-(parts.length-1)/2)*14}" text-anchor="middle" style="font-size:13px">${esc(word)}</text>`).join('')}</g>`;
+ }).join('');
+ return `<div class="diagram"><svg viewBox="0 0 ${drawW} ${height}" role="img" aria-label="渐进式关系图"><defs><marker id="draft-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#075b57"/></marker></defs>${edges}${nodes}</svg></div>`;
+}
+function save(){
+ const raw={schema_version:L.VERSION,kind:'unverified-authoring-draft',source:draft.lines,draft:{title:draft.title,nodes:draft.nodes,edges:draft.edges,steps:draft.steps,recall:draft.recall}};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(raw,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.download='understanding-lab-draft.json';link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function render(){
+ const s=draft.steps[step-1], lookup=Object.fromEntries(draft.nodes.map(n=>[n.id,n.label])),shown=draft.edges.filter(e=>e.step<=step);
+ const refs=[...new Set([...s.refs,...shown.flatMap(e=>e.refs)])];
+ controls.result.innerHTML=`<div class="labbox"><p class="eyebrow">${plainSample?'离线演示':'模型草稿 · 未复核'}　${step} / 3</p><h3 class="title">${esc(draft.title)}</h3>
+ ${graph()}<p class="lead">${esc(s.plain)}</p><div class="formal"><p class="eyebrow">专业表达</p><p>${esc(s.technical)}</p></div>
+ ${shown.map(e=>`<p class="micro">${esc(lookup[e.from])} → ${esc(lookup[e.to])}：${esc(e.label)}</p>`).join('')}
+ <details><summary>核对本步引用的资料原句</summary>${refs.map(i=>`<p>${i}. ${esc(draft.lines[i-1])}</p>`).join('')}</details>
+ ${step===3?`<p class="sys">闭图后自问：${esc(draft.recall)}</p>`:''}
+ <div class="actions"><button id="draft-prev" ${step===1?'disabled':''}>上一步</button><button id="draft-next" class="primary" ${step===3?'disabled':''}>继续展开</button><button id="draft-export">导出草稿</button></div></div>`;
+ $('#draft-prev').onclick=()=>{step--;render();$('#draft-prev').focus();};
+ $('#draft-next').onclick=()=>{step++;render();(step===3?$('#draft-prev'):$('#draft-next')).focus();};
+ $('#draft-export').onclick=save;
+}
+})();
+</script></body></html>
